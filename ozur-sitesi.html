@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            text-align: center;
+            background-color: #f3e5f5;
+            margin: 0;
+            padding-top: 30px;
+            font-family: sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .gif-container {
+            width: 300px;
+            height: 280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        img {
+            width: auto;
+            max-height: 100%;
+            max-width: 100%;
+            border-radius: 15px;
+            object-fit: contain;
+        }
+
+        button {
+            border: none;
+            padding: 15px 40px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #evet {
+            background-color: #9c27b0;
+            color: white;
+        }
+
+        #hayir {
+            background-color: #9c27b0;
+            color: white;
+        }
+    </style>
+
+    <style>
+        @media (max-width: 768px) {
+            body {
+                padding-top: 15px !important;
+                overflow: hidden !important;
+                height: 100vh !important;
+            }
+
+            .gif-container {
+                width: 250px !important;
+                height: 230px !important;
+            }
+
+            h1 {
+                font-size: 22px !important;
+                margin: 8px 0 !important;
+            }
+
+            p {
+                font-size: 15px !important;
+                margin: 5px 0 !important;
+            }
+
+            button {
+                padding: 12px 30px !important;
+                font-size: 16px !important;
+                margin: 5px !important;
+            }
+
+            br {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gif-container">
+        <img id="anaResim" src="kedi1.gif">
+    </div>
+
+    <h1 id="anaBaslik">Özledim Barışalım mı?</h1>
+    <p id="altYazi">Küs kalmaya gerek yok bence</p>
+
+    <br><br>
+    <button id="evet">evet</button>
+    <button id="hayir">hayir</button>
+
+    <script>
+        // Değişkenleri Tanımlıyoruz
+        let hayirButonu = document.getElementById("hayir");
+        let evetButonu = document.getElementById("evet");
+        let resim = document.getElementById("anaResim");
+        let baslik = document.getElementById("anaBaslik");
+        let altYazi = document.getElementById("altYazi");
+
+        let tiklamaSayisi = 0;
+
+        // Hayır Butonu İşlemleri
+        hayirButonu.addEventListener("click", function () {
+            tiklamaSayisi = tiklamaSayisi + 1;
+
+            if (tiklamaSayisi == 1) {
+                resim.src = "kedi2.gif";
+                baslik.innerHTML = "ben barışmak istiyorum ama";
+                altYazi.innerHTML = "Bir daha düşün bence";
+            }
+
+            if (tiklamaSayisi == 2) {
+                resim.src = "kedi3.gif";
+                baslik.innerHTML = "Gerçekten mi?";
+                altYazi.innerHTML = "kırılıyorum ama";
+            }
+
+            if (tiklamaSayisi == 3) {
+                resim.src = "kedi4.gif";
+                baslik.innerHTML = "peki simdi basta görelim";
+                altYazi.innerHTML = "sanırım evete basman gerekiyor";
+
+                // Kaçma Modu Aktif (Bilgisayar İçin)
+                hayirButonu.addEventListener("mouseover", function () {
+                    hayirButonu.style.position = "absolute";
+                    let rastgeleX = Math.max(0, Math.floor(Math.random() * (window.innerWidth - hayirButonu.offsetWidth)));
+                    let rastgeleY = Math.max(0, Math.floor(Math.random() * (window.innerHeight - hayirButonu.offsetHeight)));
+                    hayirButonu.style.left = rastgeleX + "px";
+                    hayirButonu.style.top = rastgeleY + "px";
+                });
+
+                // Kaçma Modu Aktif (Telefon İçin Eklenen Kısım)
+                hayirButonu.addEventListener("touchstart", function (olay) {
+                    olay.preventDefault();
+                    hayirButonu.style.position = "absolute";
+                    let rastgeleX = Math.max(0, Math.floor(Math.random() * (window.innerWidth - hayirButonu.offsetWidth)));
+                    let rastgeleY = Math.max(0, Math.floor(Math.random() * (window.innerHeight - hayirButonu.offsetHeight)));
+                    hayirButonu.style.left = rastgeleX + "px";
+                    hayirButonu.style.top = rastgeleY + "px";
+                });
+            }
+        });
+
+        // Evet Butonu İşlemleri
+        evetButonu.addEventListener("click", function () {
+            resim.src = "mutlu.gif";
+            baslik.innerHTML = "yupiii❤️";
+            altYazi.innerHTML = "Biliyordum beni affedeceğini ";
+            evetButonu.style.display = "none";
+            hayirButonu.style.display = "none";
+        });
+    </script>
+
+</body>
+
+</html>
